@@ -9,17 +9,16 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var isCelsius = false
+    @State private var weather = Weather.init(temperature: 22, condition: .Sunny, city: "London")
 
-    var temperature: String {
-        isCelsius ? "22°C" : "72°F"
-    }
+    
 
     var body: some View {
         VStack(spacing: 20) {
             TemperatureView(
-                temp: temperature,
-                condition: "Sunny",
-                city: "London"
+                temp: weather.formattedTemperature(celsius: isCelsius),
+                condition: weather.condition,
+                city: weather.city
             )
             
             UnitToggleView(isCelsius: $isCelsius)

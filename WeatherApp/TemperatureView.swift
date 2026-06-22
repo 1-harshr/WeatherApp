@@ -9,7 +9,7 @@ import SwiftUI
 
 struct TemperatureView: View {
     let temp: String
-    let condition: String
+    let condition: Weather.Condition
     let city: String
     
     
@@ -23,45 +23,19 @@ struct TemperatureView: View {
                 .font(.system(size: 80, weight: .thin))
                 .animation(.easeInOut, value: temp)
             
-            Image(systemName: conditionIcon)
+            Image(systemName: condition.conditionIcon)
                 .font(.system(size: 60))
-                .foregroundStyle(conditionColor)
+                .foregroundStyle(condition.conditionColor)
             
-            Text(condition)
+            Text(condition.rawValue)
                 .font(.title2)
                 .foregroundStyle(.secondary)
         }
         .padding()
     }
-    
-    var conditionIcon : String {
-        switch condition {
-        case "Sunny":
-            return "sun.max.fill"
-        case "Cloudy":
-            return "cloud.fill"
-        case "Rainy":
-            return "cloud.rain.fill"
-        default:
-            return "questionmark"
-        }
-    }
-    
-    var conditionColor : Color {
-        switch condition {
-        case "Sunny":
-            return .yellow
-        case "Cloudy":
-            return .gray
-        case "Rainy":
-            return .blue
-        default:
-            return .gray
-        }
-    }
 }
 
 #Preview {
-    TemperatureView(temp: "20", condition: "Rainy", city: "London"
+    TemperatureView(temp: "20", condition: .Cloudy, city: "London"
     )
 }
