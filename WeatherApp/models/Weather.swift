@@ -53,3 +53,14 @@ struct Weather {
         
     }
 }
+
+extension Weather.Condition {
+    static func from(code: Int) -> Weather.Condition {
+        switch code {
+        case 0:        return .Sunny
+        case 1, 2, 3:  return .Cloudy
+        default:       return .Rainy
+        }
+    }
+}
+
